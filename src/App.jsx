@@ -401,8 +401,8 @@ const TRUSTED_BY = ["WholeFoods Market", "Trader Joe's Index", "Instacart Data",
 
 // --- UI COMPONENTS ---
 
-const Button = ({ children, onClick, variant = 'primary', disabled, isLoading, className = '', type = 'button' }) => {
-  const baseStyle = "px-6 py-3 rounded-full font-semibold transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed tracking-wide text-sm";
+const Button = ({ children, onClick, variant = 'primary', disabled, isLoading, className = '', type = 'button', ...props }) => {
+  const baseStyle = "px-6 py-3 rounded-full font-semibold transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed tracking-wide text-sm focus-visible:ring-2 focus-visible:ring-emerald-500 outline-none";
   const variants = {
     primary: "bg-emerald-600 text-white hover:bg-emerald-700 hover:shadow-emerald-200 hover:shadow-lg active:scale-95 dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:text-emerald-950",
     secondary: "bg-white text-gray-700 border border-gray-200 hover:bg-gray-50 hover:border-gray-300 shadow-sm active:scale-95 dark:bg-gray-800 dark:text-gray-200 dark:border-gray-700 dark:hover:bg-gray-700",
@@ -410,7 +410,7 @@ const Button = ({ children, onClick, variant = 'primary', disabled, isLoading, c
     outline: "border-2 border-emerald-600 text-emerald-600 hover:bg-emerald-50 dark:border-emerald-500 dark:text-emerald-400 dark:hover:bg-emerald-900/20",
     danger: "bg-red-50 text-red-600 hover:bg-red-100 dark:bg-red-900/20 dark:text-red-400 dark:hover:bg-red-900/40"
   };
-  return <button type={type} onClick={onClick} disabled={disabled || isLoading} className={`${baseStyle} ${variants[variant]} ${className}`}>{isLoading ? <Loader2 className="animate-spin" size={18} /> : children}</button>;
+  return <button type={type} onClick={onClick} disabled={disabled || isLoading} className={`${baseStyle} ${variants[variant]} ${className}`} {...props}>{isLoading ? <Loader2 className="animate-spin" size={18} /> : children}</button>;
 };
 
 const Input = ({ label, ...props }) => (
@@ -854,7 +854,11 @@ export default function NutriGenius() {
               <span className="text-xl font-bold text-gray-900 dark:text-white tracking-tight hidden sm:block">NutriGenius</span>
             </div>
             <div className="flex items-center gap-2 sm:gap-4">
-              <button onClick={() => setIsDarkMode(!isDarkMode)} className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 transition-colors">
+              <button
+                aria-label="Toggle dark mode"
+                onClick={() => setIsDarkMode(!isDarkMode)}
+                className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 transition-colors focus-visible:ring-2 focus-visible:ring-emerald-500 outline-none"
+              >
                 {isDarkMode ? <Sun size={20} /> : <Moon size={20} />}
               </button>
               <button onClick={() => { setAuthMode('login'); setView('auth'); }} className="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-emerald-600 px-3 py-2">Log In</button>
@@ -1193,7 +1197,13 @@ export default function NutriGenius() {
                 )}
               </div>
 
-              <button onClick={() => setShowSettings(!showSettings)} className={`p-2 rounded-full transition-all ${showSettings ? 'bg-emerald-100 dark:bg-emerald-900 text-emerald-600 dark:text-emerald-400' : 'hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-500 dark:text-gray-400'}`}><Settings size={24} /></button>
+              <button
+                aria-label="Settings"
+                onClick={() => setShowSettings(!showSettings)}
+                className={`p-2 rounded-full transition-all focus-visible:ring-2 focus-visible:ring-emerald-500 outline-none ${showSettings ? 'bg-emerald-100 dark:bg-emerald-900 text-emerald-600 dark:text-emerald-400' : 'hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-500 dark:text-gray-400'}`}
+              >
+                <Settings size={24} />
+              </button>
               {showSettings && (
                 <div className="absolute right-0 top-full mt-2 w-72 bg-white dark:bg-gray-900 rounded-lg shadow-xl border border-gray-100 dark:border-gray-800 overflow-hidden animate-in fade-in slide-in-from-top-2 z-50">
                   <div className="bg-emerald-600 p-4 text-white">
