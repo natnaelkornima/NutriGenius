@@ -1,0 +1,3 @@
+## 2025-05-15 - Improving Screen Reader Experience for Split-Text Animations
+**Learning:** Animating text by splitting it into individual characters (e.g., using GSAP) breaks the accessibility tree, causing screen readers to announce each letter individually rather than as a coherent word or phrase.
+**Action:** Always wrap split-character animation containers in `aria-hidden="true"` and provide a visually hidden sibling (using an `.sr-only` class) containing the full, uninterrupted text string. Use `display: contents` on the `aria-hidden` wrapper to avoid disrupting the CSS layout chain, especially when parent perspective or 3D transforms are involved.
