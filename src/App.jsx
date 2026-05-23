@@ -68,7 +68,8 @@ import {
   Facebook,
   Mail,
   CreditCard,
-  Send
+  Send,
+  Copy
 } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 import AnimatedHeroText from './components/AnimatedHeroText';
@@ -401,8 +402,8 @@ const TRUSTED_BY = ["WholeFoods Market", "Trader Joe's Index", "Instacart Data",
 
 // --- UI COMPONENTS ---
 
-const Button = ({ children, onClick, variant = 'primary', disabled, isLoading, className = '', type = 'button' }) => {
-  const baseStyle = "px-6 py-3 rounded-full font-semibold transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed tracking-wide text-sm";
+const Button = ({ children, onClick, variant = 'primary', disabled, isLoading, className = '', type = 'button', ...props }) => {
+  const baseStyle = "px-6 py-3 rounded-full font-semibold transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed tracking-wide text-sm focus-visible:ring-2 focus-visible:ring-emerald-500 outline-none";
   const variants = {
     primary: "bg-emerald-600 text-white hover:bg-emerald-700 hover:shadow-emerald-200 hover:shadow-lg active:scale-95 dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:text-emerald-950",
     secondary: "bg-white text-gray-700 border border-gray-200 hover:bg-gray-50 hover:border-gray-300 shadow-sm active:scale-95 dark:bg-gray-800 dark:text-gray-200 dark:border-gray-700 dark:hover:bg-gray-700",
@@ -410,15 +411,19 @@ const Button = ({ children, onClick, variant = 'primary', disabled, isLoading, c
     outline: "border-2 border-emerald-600 text-emerald-600 hover:bg-emerald-50 dark:border-emerald-500 dark:text-emerald-400 dark:hover:bg-emerald-900/20",
     danger: "bg-red-50 text-red-600 hover:bg-red-100 dark:bg-red-900/20 dark:text-red-400 dark:hover:bg-red-900/40"
   };
-  return <button type={type} onClick={onClick} disabled={disabled || isLoading} className={`${baseStyle} ${variants[variant]} ${className}`}>{isLoading ? <Loader2 className="animate-spin" size={18} /> : children}</button>;
+  return <button type={type} {...props} onClick={onClick} disabled={disabled || isLoading} className={`${baseStyle} ${variants[variant]} ${className}`}>{isLoading ? <Loader2 className="animate-spin" size={18} /> : children}</button>;
 };
 
-const Input = ({ label, ...props }) => (
-  <div className="flex flex-col gap-2">
-    <label className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider ml-1">{label}</label>
-    <input className="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg px-4 py-3 text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all hover:bg-white dark:hover:bg-gray-700" {...props} />
-  </div>
-);
+const Input = ({ label, id, ...props }) => {
+  const generatedId = React.useId();
+  const inputId = id || generatedId;
+  return (
+    <div className="flex flex-col gap-2">
+      <label htmlFor={inputId} className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider ml-1">{label}</label>
+      <input id={inputId} className="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg px-4 py-3 text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all hover:bg-white dark:hover:bg-gray-700" {...props} />
+    </div>
+  );
+};
 
 // FIX: Updated SelectionCard for better alignment (items-start, text-left)
 const SelectionCard = ({ selected, onClick, icon: Icon, title, desc }) => (
@@ -854,7 +859,11 @@ export default function NutriGenius() {
               <span className="text-xl font-bold text-gray-900 dark:text-white tracking-tight hidden sm:block">NutriGenius</span>
             </div>
             <div className="flex items-center gap-2 sm:gap-4">
-              <button onClick={() => setIsDarkMode(!isDarkMode)} className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 transition-colors">
+              <button
+                onClick={() => setIsDarkMode(!isDarkMode)}
+                aria-label={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
+                className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 transition-colors focus-visible:ring-2 focus-visible:ring-emerald-500 outline-none"
+              >
                 {isDarkMode ? <Sun size={20} /> : <Moon size={20} />}
               </button>
               <button onClick={() => { setAuthMode('login'); setView('auth'); }} className="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-emerald-600 px-3 py-2">Log In</button>
@@ -1193,7 +1202,13 @@ export default function NutriGenius() {
                 )}
               </div>
 
-              <button onClick={() => setShowSettings(!showSettings)} className={`p-2 rounded-full transition-all ${showSettings ? 'bg-emerald-100 dark:bg-emerald-900 text-emerald-600 dark:text-emerald-400' : 'hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-500 dark:text-gray-400'}`}><Settings size={24} /></button>
+              <button
+                onClick={() => setShowSettings(!showSettings)}
+                aria-label="Settings"
+                className={`p-2 rounded-full transition-all focus-visible:ring-2 focus-visible:ring-emerald-500 outline-none ${showSettings ? 'bg-emerald-100 dark:bg-emerald-900 text-emerald-600 dark:text-emerald-400' : 'hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-500 dark:text-gray-400'}`}
+              >
+                <Settings size={24} />
+              </button>
               {showSettings && (
                 <div className="absolute right-0 top-full mt-2 w-72 bg-white dark:bg-gray-900 rounded-lg shadow-xl border border-gray-100 dark:border-gray-800 overflow-hidden animate-in fade-in slide-in-from-top-2 z-50">
                   <div className="bg-emerald-600 p-4 text-white">
@@ -1948,6 +1963,12 @@ export default function NutriGenius() {
       }
     };
 
+    const [copied, setCopied] = useState(false);
+    const handleCopy = () => {
+      const text = selectedMeal.ingredients.map(ing => `- ${ing.amount} ${ing.name}`).join('\n');
+      navigator.clipboard.writeText(text).then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000); });
+    };
+
     // Dynamic Modal Header Styles
     const getHeaderStyle = (type) => {
       switch (type) {
@@ -2006,7 +2027,12 @@ export default function NutriGenius() {
 
           <div className="p-8 overflow-y-auto">
             <div className="mb-8">
-              <h4 className="font-bold text-gray-900 dark:text-white flex items-center gap-2 mb-4"><ShoppingBag size={18} className="text-emerald-500" /> Ingredients</h4>
+              <div className="flex justify-between items-center mb-4">
+                <h4 className="font-bold text-gray-900 dark:text-white flex items-center gap-2"><ShoppingBag size={18} className="text-emerald-500" /> Ingredients</h4>
+                <button onClick={handleCopy} aria-label="Copy list" className="flex items-center gap-2 text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-900/30 px-3 py-1.5 rounded-full transition-all focus-visible:ring-2 focus-visible:ring-emerald-500 outline-none">
+                  {copied ? <Check size={14} /> : <Copy size={14} />} {copied ? 'Copied!' : 'Copy List'}
+                </button>
+              </div>
               <div className="space-y-3">
                 {selectedMeal.ingredients.map((ing, i) => (
                   <div key={i} className="flex justify-between text-sm py-2 border-b border-gray-100 dark:border-gray-800 last:border-0">
