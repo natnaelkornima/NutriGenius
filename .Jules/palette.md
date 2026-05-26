@@ -1,0 +1,3 @@
+## 2025-05-14 - Standardizing Accessibility Across Core Components
+**Learning:** Interactive elements implemented as `div` or `h4` lack keyboard accessibility and semantic meaning. Refactoring these to `button` and `span` while adding `focus-visible` styles significantly improves the experience for keyboard and screen reader users without altering the visual design. Text animations that split strings into spans also break screen reader accessibility unless wrapped in `aria-hidden` with an `sr-only` sibling.
+**Action:** Always use semantic `<button type="button">` for interactive containers, use `React.useId()` for form labels, and ensure text animations provide a flat text alternative for screen readers.
