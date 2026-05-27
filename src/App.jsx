@@ -413,25 +413,28 @@ const Button = ({ children, onClick, variant = 'primary', disabled, isLoading, c
   return <button type={type} onClick={onClick} disabled={disabled || isLoading} className={`${baseStyle} ${variants[variant]} ${className}`}>{isLoading ? <Loader2 className="animate-spin" size={18} /> : children}</button>;
 };
 
-const Input = ({ label, ...props }) => (
-  <div className="flex flex-col gap-2">
-    <label className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider ml-1">{label}</label>
-    <input className="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg px-4 py-3 text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all hover:bg-white dark:hover:bg-gray-700" {...props} />
-  </div>
-);
+const Input = ({ label, ...props }) => {
+  const id = React.useId();
+  return (
+    <div className="flex flex-col gap-2">
+      <label htmlFor={id} className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider ml-1">{label}</label>
+      <input id={id} className="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg px-4 py-3 text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all hover:bg-white dark:hover:bg-gray-700" {...props} />
+    </div>
+  );
+};
 
 // FIX: Updated SelectionCard for better alignment (items-start, text-left)
 const SelectionCard = ({ selected, onClick, icon: Icon, title, desc }) => (
-  <div onClick={onClick} className={`cursor-pointer p-4 rounded-lg border-2 transition-all duration-200 flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 h-full ${selected ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-900/20 dark:border-emerald-400' : 'border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-800 hover:border-emerald-200 dark:hover:border-emerald-700'}`}>
-    <div className={`p-3 rounded-full shrink-0 ${selected ? 'bg-emerald-100 text-emerald-600 dark:bg-emerald-800 dark:text-emerald-200' : 'bg-gray-100 text-gray-500 dark:bg-gray-700 dark:text-gray-400'}`}>
+  <button type="button" onClick={onClick} className={`w-full text-left p-4 rounded-lg border-2 transition-all duration-200 flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 h-full focus-visible:ring-2 focus-visible:ring-emerald-500 outline-none ${selected ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-900/20 dark:border-emerald-400' : 'border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-800 hover:border-emerald-200 dark:hover:border-emerald-700'}`}>
+    <span className={`p-3 rounded-full shrink-0 ${selected ? 'bg-emerald-100 text-emerald-600 dark:bg-emerald-800 dark:text-emerald-200' : 'bg-gray-100 text-gray-500 dark:bg-gray-700 dark:text-gray-400'}`}>
       <Icon size={20} />
-    </div>
-    <div className="flex-1 text-left">
-      <h4 className={`font-bold text-sm leading-tight mb-0.5 ${selected ? 'text-emerald-900 dark:text-emerald-100' : 'text-gray-700 dark:text-gray-300'}`}>{title}</h4>
-      {desc && <p className="text-xs text-gray-500 dark:text-gray-400 leading-snug">{desc}</p>}
-    </div>
+    </span>
+    <span className="flex-1 text-left block">
+      <span className={`font-bold text-sm leading-tight mb-0.5 block ${selected ? 'text-emerald-900 dark:text-emerald-100' : 'text-gray-700 dark:text-gray-300'}`}>{title}</span>
+      {desc && <span className="text-xs text-gray-500 dark:text-gray-400 leading-snug block">{desc}</span>}
+    </span>
     {selected && <CheckCircle2 size={20} className="text-emerald-500 fill-emerald-100 dark:fill-emerald-900 hidden sm:block" />}
-  </div>
+  </button>
 );
 
 const PricingView = ({ onBack, userEmail }) => {
@@ -854,7 +857,7 @@ export default function NutriGenius() {
               <span className="text-xl font-bold text-gray-900 dark:text-white tracking-tight hidden sm:block">NutriGenius</span>
             </div>
             <div className="flex items-center gap-2 sm:gap-4">
-              <button onClick={() => setIsDarkMode(!isDarkMode)} className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 transition-colors">
+              <button onClick={() => setIsDarkMode(!isDarkMode)} aria-label="Toggle dark mode" className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 transition-colors focus-visible:ring-2 focus-visible:ring-emerald-500 outline-none">
                 {isDarkMode ? <Sun size={20} /> : <Moon size={20} />}
               </button>
               <button onClick={() => { setAuthMode('login'); setView('auth'); }} className="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-emerald-600 px-3 py-2">Log In</button>
@@ -1193,7 +1196,7 @@ export default function NutriGenius() {
                 )}
               </div>
 
-              <button onClick={() => setShowSettings(!showSettings)} className={`p-2 rounded-full transition-all ${showSettings ? 'bg-emerald-100 dark:bg-emerald-900 text-emerald-600 dark:text-emerald-400' : 'hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-500 dark:text-gray-400'}`}><Settings size={24} /></button>
+              <button onClick={() => setShowSettings(!showSettings)} aria-label="Settings" className={`p-2 rounded-full transition-all focus-visible:ring-2 focus-visible:ring-emerald-500 outline-none ${showSettings ? 'bg-emerald-100 dark:bg-emerald-900 text-emerald-600 dark:text-emerald-400' : 'hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-500 dark:text-gray-400'}`}><Settings size={24} /></button>
               {showSettings && (
                 <div className="absolute right-0 top-full mt-2 w-72 bg-white dark:bg-gray-900 rounded-lg shadow-xl border border-gray-100 dark:border-gray-800 overflow-hidden animate-in fade-in slide-in-from-top-2 z-50">
                   <div className="bg-emerald-600 p-4 text-white">
@@ -1235,8 +1238,8 @@ export default function NutriGenius() {
                   <Calendar size={20} className="text-emerald-500" /> {now.toLocaleString('default', { month: 'long', year: 'numeric' })}
                 </h3>
                 <div className="flex gap-1">
-                  <button className="p-1 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full text-gray-400"><ChevronLeft size={16} /></button>
-                  <button className="p-1 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full text-gray-400"><ChevronRight size={16} /></button>
+                  <button aria-label="Previous month" className="p-1 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full text-gray-400 focus-visible:ring-2 focus-visible:ring-emerald-500 outline-none"><ChevronLeft size={16} /></button>
+                  <button aria-label="Next month" className="p-1 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full text-gray-400 focus-visible:ring-2 focus-visible:ring-emerald-500 outline-none"><ChevronRight size={16} /></button>
                 </div>
               </div>
 
@@ -1612,7 +1615,7 @@ export default function NutriGenius() {
                 <h2 className="text-2xl font-bold">{new Date(selectedDate).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</h2>
                 <p className="text-emerald-100 text-sm mt-1">{dayPlans.length} meal {dayPlans.length === 1 ? 'combination' : 'combinations'} generated</p>
               </div>
-              <button onClick={() => setSelectedDate(null)} className="p-2 rounded-full hover:bg-white/20 transition-colors">
+              <button onClick={() => setSelectedDate(null)} aria-label="Close modal" className="p-2 rounded-full hover:bg-white/20 transition-colors focus-visible:ring-2 focus-visible:ring-emerald-500 outline-none">
                 <X size={24} />
               </button>
             </div>
@@ -1785,7 +1788,7 @@ export default function NutriGenius() {
               <h3 className="text-xl font-bold text-gray-900 dark:text-white">Daily Overview</h3>
               <p className="text-sm text-gray-500 dark:text-gray-400">{new Date(selectedPlan.date).toDateString()}</p>
             </div>
-            <button onClick={() => setSelectedPlan(null)} className="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-500"><X size={20} /></button>
+            <button onClick={() => setSelectedPlan(null)} aria-label="Close modal" className="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-500 focus-visible:ring-2 focus-visible:ring-emerald-500 outline-none"><X size={20} /></button>
           </div>
 
           <div className="p-6 overflow-y-auto space-y-6">
@@ -1979,7 +1982,8 @@ export default function NutriGenius() {
 
             <button
               onClick={() => setSelectedMeal(null)}
-              className="absolute top-4 right-4 bg-white/20 hover:bg-white/30 p-2 rounded-full backdrop-blur-md transition-colors z-20 cursor-pointer"
+              aria-label="Close modal"
+              className="absolute top-4 right-4 bg-white/20 hover:bg-white/30 p-2 rounded-full backdrop-blur-md transition-colors z-20 cursor-pointer focus-visible:ring-2 focus-visible:ring-emerald-500 outline-none"
             >
               <X size={20} className="text-white" />
             </button>
