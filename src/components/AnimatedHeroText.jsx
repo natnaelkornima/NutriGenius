@@ -29,16 +29,19 @@ const AnimatedHeroText = ({ text, className = '' }) => {
     }, { scope: containerRef });
 
     return (
-        <div ref={containerRef} className={`overflow-hidden py-4 px-2 -my-4 ${className}`} style={{ perspective: '1000px' }}>
-            {text.split('').map((char, i) => (
-                <span
-                    key={i}
-                    className="hero-char inline-block origin-bottom"
-                    style={{ whiteSpace: 'pre' }}
-                >
-                    {char}
-                </span>
-            ))}
+        <div className="relative">
+            <div ref={containerRef} className={`overflow-hidden py-4 px-2 -my-4 ${className}`} style={{ perspective: '1000px' }} aria-hidden="true">
+                {text.split('').map((char, i) => (
+                    <span
+                        key={i}
+                        className="hero-char inline-block origin-bottom"
+                        style={{ whiteSpace: 'pre' }}
+                    >
+                        {char}
+                    </span>
+                ))}
+            </div>
+            <span className="sr-only">{text}</span>
         </div>
     );
 };
