@@ -1,0 +1,3 @@
+## 2025-05-15 - [Semantic Interactive Containers]
+**Learning:** When refactoring interactive containers (like clickable divs) into buttons for accessibility, nested block-level elements (h1-h6, p, div) must be replaced with inline-level or phrasing content (like span with `display: block`) to maintain HTML validity while preserving the visual layout. Additionally, for selection-based cards, `aria-pressed` should be used to communicate the selected state to screen reader users.
+**Action:** Always check for nested block-level elements when converting to buttons and ensure appropriate ARIA states like `aria-pressed` or `aria-expanded` are included.
