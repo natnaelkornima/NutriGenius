@@ -854,7 +854,11 @@ export default function NutriGenius() {
               <span className="text-xl font-bold text-gray-900 dark:text-white tracking-tight hidden sm:block">NutriGenius</span>
             </div>
             <div className="flex items-center gap-2 sm:gap-4">
-              <button onClick={() => setIsDarkMode(!isDarkMode)} className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 transition-colors">
+              <button
+                onClick={() => setIsDarkMode(!isDarkMode)}
+                className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 transition-colors"
+                aria-label="Toggle dark mode"
+              >
                 {isDarkMode ? <Sun size={20} /> : <Moon size={20} />}
               </button>
               <button onClick={() => { setAuthMode('login'); setView('auth'); }} className="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-emerald-600 px-3 py-2">Log In</button>
@@ -1102,7 +1106,13 @@ export default function NutriGenius() {
       <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-teal-200 dark:bg-teal-900/30 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
 
       <div className="w-full max-w-md bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl p-8 rounded-xl shadow-xl border border-white dark:border-gray-700 z-10">
-        <button onClick={() => setView('landing')} className="absolute top-6 right-6 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"><X size={24} /></button>
+        <button
+          onClick={() => setView('landing')}
+          className="absolute top-6 right-6 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
+          aria-label="Close authentication"
+        >
+          <X size={24} />
+        </button>
         <div className="flex flex-col items-center mb-8">
           <div className="mb-4">
             <img src={document.documentElement.classList.contains('dark') ? "/dark_mood.png" : "/favicon.png"} alt="Logo" className="w-16 h-16 object-contain" />
@@ -1193,7 +1203,13 @@ export default function NutriGenius() {
                 )}
               </div>
 
-              <button onClick={() => setShowSettings(!showSettings)} className={`p-2 rounded-full transition-all ${showSettings ? 'bg-emerald-100 dark:bg-emerald-900 text-emerald-600 dark:text-emerald-400' : 'hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-500 dark:text-gray-400'}`}><Settings size={24} /></button>
+              <button
+                onClick={() => setShowSettings(!showSettings)}
+                className={`p-2 rounded-full transition-all ${showSettings ? 'bg-emerald-100 dark:bg-emerald-900 text-emerald-600 dark:text-emerald-400' : 'hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-500 dark:text-gray-400'}`}
+                aria-label="Settings"
+              >
+                <Settings size={24} />
+              </button>
               {showSettings && (
                 <div className="absolute right-0 top-full mt-2 w-72 bg-white dark:bg-gray-900 rounded-lg shadow-xl border border-gray-100 dark:border-gray-800 overflow-hidden animate-in fade-in slide-in-from-top-2 z-50">
                   <div className="bg-emerald-600 p-4 text-white">
@@ -1612,7 +1628,11 @@ export default function NutriGenius() {
                 <h2 className="text-2xl font-bold">{new Date(selectedDate).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</h2>
                 <p className="text-emerald-100 text-sm mt-1">{dayPlans.length} meal {dayPlans.length === 1 ? 'combination' : 'combinations'} generated</p>
               </div>
-              <button onClick={() => setSelectedDate(null)} className="p-2 rounded-full hover:bg-white/20 transition-colors">
+              <button
+                onClick={() => setSelectedDate(null)}
+                className="p-2 rounded-full hover:bg-white/20 transition-colors"
+                aria-label="Close daily overview"
+              >
                 <X size={24} />
               </button>
             </div>
@@ -1785,7 +1805,13 @@ export default function NutriGenius() {
               <h3 className="text-xl font-bold text-gray-900 dark:text-white">Daily Overview</h3>
               <p className="text-sm text-gray-500 dark:text-gray-400">{new Date(selectedPlan.date).toDateString()}</p>
             </div>
-            <button onClick={() => setSelectedPlan(null)} className="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-500"><X size={20} /></button>
+            <button
+              onClick={() => setSelectedPlan(null)}
+              className="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-500"
+              aria-label="Close analysis"
+            >
+              <X size={20} />
+            </button>
           </div>
 
           <div className="p-6 overflow-y-auto space-y-6">
@@ -1980,6 +2006,7 @@ export default function NutriGenius() {
             <button
               onClick={() => setSelectedMeal(null)}
               className="absolute top-4 right-4 bg-white/20 hover:bg-white/30 p-2 rounded-full backdrop-blur-md transition-colors z-20 cursor-pointer"
+              aria-label="Close recipe"
             >
               <X size={20} className="text-white" />
             </button>
