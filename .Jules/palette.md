@@ -1,0 +1,3 @@
+## 2025-05-15 - Improving Interactive Containers
+**Learning:** Interactive cards or tiles implemented as clickable `<div>` elements are inaccessible to keyboard users and screen readers. They lack focus indicators, cannot be triggered via the 'Enter' or 'Space' keys, and do not communicate their state.
+**Action:** Always implement interactive containers as semantic `<button type="button">` elements. When doing so, ensure that nested block-level elements (like `h1-h6` or `p`) are replaced with `span` elements (using the `block` class) to maintain valid HTML while preserving the visual design. Use `aria-pressed` for toggle states and `focus-visible` for consistent focus indicators.
