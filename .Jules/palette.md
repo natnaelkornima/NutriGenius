@@ -1,0 +1,3 @@
+## 2026-06-17 - Refactoring interactive containers to semantic buttons
+**Learning:** Interactive 'div' elements with 'onClick' handlers are not accessible to keyboard or screen reader users. Refactoring them to semantic '<button type="button">' elements with 'aria-pressed' and focus-visible rings is essential. To maintain valid HTML, block-level children (h4, p) must be replaced with span elements using 'block' classes.
+**Action:** Always prefer semantic '<button>' for interactive elements and use span-based phrasing content for children to ensure accessibility without breaking the document outline or layout.
