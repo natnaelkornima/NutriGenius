@@ -1,0 +1,3 @@
+## 2025-05-14 - Semantic Button Refactoring
+**Learning:** Replacing interactive `div` elements with semantic `button` tags significantly improves keyboard accessibility (Tab navigation) and screen reader support. However, care must be taken to replace nested block-level elements (like `h4`, `p`, or `div`) with `span` elements using `block` classes to maintain valid HTML phrasing content inside the button.
+**Action:** Always check for interactive `div` elements and refactor them into `button type="button"` with `aria-pressed` states and `focus-visible` rings, ensuring internal content is valid phrasing content.

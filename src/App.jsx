@@ -422,16 +422,32 @@ const Input = ({ label, ...props }) => (
 
 // FIX: Updated SelectionCard for better alignment (items-start, text-left)
 const SelectionCard = ({ selected, onClick, icon: Icon, title, desc }) => (
-  <div onClick={onClick} className={`cursor-pointer p-4 rounded-lg border-2 transition-all duration-200 flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 h-full ${selected ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-900/20 dark:border-emerald-400' : 'border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-800 hover:border-emerald-200 dark:hover:border-emerald-700'}`}>
-    <div className={`p-3 rounded-full shrink-0 ${selected ? 'bg-emerald-100 text-emerald-600 dark:bg-emerald-800 dark:text-emerald-200' : 'bg-gray-100 text-gray-500 dark:bg-gray-700 dark:text-gray-400'}`}>
+  <button
+    type="button"
+    onClick={onClick}
+    aria-pressed={selected}
+    className={`w-full cursor-pointer p-4 rounded-lg border-2 transition-all duration-200 flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 h-full focus-visible:ring-2 focus-visible:ring-emerald-500 outline-none ${selected ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-900/20 dark:border-emerald-400' : 'border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-800 hover:border-emerald-200 dark:hover:border-emerald-700'}`}
+  >
+    <span
+      className={`p-3 rounded-full shrink-0 ${selected ? 'bg-emerald-100 text-emerald-600 dark:bg-emerald-800 dark:text-emerald-200' : 'bg-gray-100 text-gray-500 dark:bg-gray-700 dark:text-gray-400'}`}
+    >
       <Icon size={20} />
-    </div>
-    <div className="flex-1 text-left">
-      <h4 className={`font-bold text-sm leading-tight mb-0.5 ${selected ? 'text-emerald-900 dark:text-emerald-100' : 'text-gray-700 dark:text-gray-300'}`}>{title}</h4>
-      {desc && <p className="text-xs text-gray-500 dark:text-gray-400 leading-snug">{desc}</p>}
-    </div>
-    {selected && <CheckCircle2 size={20} className="text-emerald-500 fill-emerald-100 dark:fill-emerald-900 hidden sm:block" />}
-  </div>
+    </span>
+    <span className="flex-1 text-left block">
+      <span
+        className={`block font-bold text-sm leading-tight mb-0.5 ${selected ? 'text-emerald-900 dark:text-emerald-100' : 'text-gray-700 dark:text-gray-300'}`}
+      >
+        {title}
+      </span>
+      {desc && <span className="block text-xs text-gray-500 dark:text-gray-400 leading-snug">{desc}</span>}
+    </span>
+    {selected && (
+      <CheckCircle2
+        size={20}
+        className="text-emerald-500 fill-emerald-100 dark:fill-emerald-900 hidden sm:block"
+      />
+    )}
+  </button>
 );
 
 const PricingView = ({ onBack, userEmail }) => {
@@ -1549,10 +1565,16 @@ export default function NutriGenius() {
                 <label className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider ml-1">Activity Level</label>
                 <div className="flex gap-2">
                   {ACTIVITIES.map(act => (
-                    <div key={act.id} onClick={() => setSelectedActivity(act.id)} className={`flex-1 cursor-pointer p-3 rounded-lg border text-center transition-all ${selectedActivity === act.id ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-400' : 'border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-gray-500 dark:text-gray-400'}`}>
+                    <button
+                      key={act.id}
+                      type="button"
+                      onClick={() => setSelectedActivity(act.id)}
+                      aria-pressed={selectedActivity === act.id}
+                      className={`flex-1 cursor-pointer p-3 rounded-lg border text-center transition-all focus-visible:ring-2 focus-visible:ring-emerald-500 outline-none ${selectedActivity === act.id ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-400' : 'border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-gray-500 dark:text-gray-400'}`}
+                    >
                       <act.icon size={16} className="mx-auto mb-1" />
-                      <div className="text-xs font-bold">{act.id}</div>
-                    </div>
+                      <span className="block text-xs font-bold">{act.id}</span>
+                    </button>
                   ))}
                 </div>
                 <input type="hidden" name="activityLevel" value={selectedActivity} />
