@@ -1,0 +1,3 @@
+## 2025-06-22 - Semantic Interaction for Selection Lists
+**Learning:** Interactive list items (like goal cards or activity level selectors) implemented as `div`s with `onClick` lack keyboard focus, ARIA state communication, and default browser interaction patterns. Converting them to `<button type="button">` with `aria-pressed` immediately makes them accessible to screen readers and keyboard users. Replacing internal block-level elements (`h4`, `p`) with `span` tags using `block` classes maintains layout while ensuring HTML validity within a button.
+**Action:** Always prefer semantic `<button>` elements for selectable list items and use phrasing content (spans) for internal layout to stay within HTML spec while providing a rich visual experience.
