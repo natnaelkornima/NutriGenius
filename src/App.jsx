@@ -413,12 +413,25 @@ const Button = ({ children, onClick, variant = 'primary', disabled, isLoading, c
   return <button type={type} onClick={onClick} disabled={disabled || isLoading} className={`${baseStyle} ${variants[variant]} ${className}`}>{isLoading ? <Loader2 className="animate-spin" size={18} /> : children}</button>;
 };
 
-const Input = ({ label, ...props }) => (
-  <div className="flex flex-col gap-2">
-    <label className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider ml-1">{label}</label>
-    <input className="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg px-4 py-3 text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all hover:bg-white dark:hover:bg-gray-700" {...props} />
-  </div>
-);
+const Input = ({ label, id, ...props }) => {
+  const generatedId = React.useId();
+  const inputId = id || generatedId;
+  return (
+    <div className="flex flex-col gap-2">
+      <label
+        htmlFor={inputId}
+        className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider ml-1"
+      >
+        {label}
+      </label>
+      <input
+        id={inputId}
+        className="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg px-4 py-3 text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all hover:bg-white dark:hover:bg-gray-700"
+        {...props}
+      />
+    </div>
+  );
+};
 
 // FIX: Updated SelectionCard for better alignment (items-start, text-left)
 const SelectionCard = ({ selected, onClick, icon: Icon, title, desc }) => (
