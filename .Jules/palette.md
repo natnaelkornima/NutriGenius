@@ -1,0 +1,3 @@
+## 2025-05-15 - [Refactoring Clickable Cards to Buttons]
+**Learning:** In React 19/Tailwind 4 projects, refactoring clickable 'div' elements to semantic '<button>' elements significantly improves keyboard accessibility (Tab focus and Enter/Space triggers) out of the box. Using 'focus-visible' with a distinct ring ensures the focus state is visible to keyboard users without cluttering the UI for mouse users.
+**Action:** Always prefer '<button type="button">' for interactive card-like elements. Ensure nested content uses phrasing elements (like 'span') instead of block-level elements (like 'h4' or 'p') to maintain HTML validity within the button.
