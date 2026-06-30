@@ -1,0 +1,3 @@
+## 2025-06-30 - [Accessible Interactive Cards]
+**Learning:** Refactoring interactive containers (like clickable divs) into semantic <button> elements improves keyboard accessibility (tabbing, focus states) and screen reader support (roles, aria-pressed). When buttons contain multiple text elements, using spans with 'block' classes maintains visual layout while adhering to HTML content models which prohibit headings or paragraphs inside buttons.
+**Action:** Always prefer <button type="button"> for selectable UI cards and use 'aria-pressed' to communicate state. Replace nested block-level tags with semantic phrasing content (spans) for valid HTML.
