@@ -413,25 +413,33 @@ const Button = ({ children, onClick, variant = 'primary', disabled, isLoading, c
   return <button type={type} onClick={onClick} disabled={disabled || isLoading} className={`${baseStyle} ${variants[variant]} ${className}`}>{isLoading ? <Loader2 className="animate-spin" size={18} /> : children}</button>;
 };
 
-const Input = ({ label, ...props }) => (
-  <div className="flex flex-col gap-2">
-    <label className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider ml-1">{label}</label>
-    <input className="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg px-4 py-3 text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all hover:bg-white dark:hover:bg-gray-700" {...props} />
-  </div>
-);
+const Input = ({ label, ...props }) => {
+  const id = React.useId();
+  return (
+    <div className="flex flex-col gap-2">
+      <label htmlFor={id} className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider ml-1">{label}</label>
+      <input id={id} className="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg px-4 py-3 text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all hover:bg-white dark:hover:bg-gray-700" {...props} />
+    </div>
+  );
+};
 
-// FIX: Updated SelectionCard for better alignment (items-start, text-left)
+// FIX: Updated SelectionCard for better accessibility and interaction
 const SelectionCard = ({ selected, onClick, icon: Icon, title, desc }) => (
-  <div onClick={onClick} className={`cursor-pointer p-4 rounded-lg border-2 transition-all duration-200 flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 h-full ${selected ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-900/20 dark:border-emerald-400' : 'border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-800 hover:border-emerald-200 dark:hover:border-emerald-700'}`}>
-    <div className={`p-3 rounded-full shrink-0 ${selected ? 'bg-emerald-100 text-emerald-600 dark:bg-emerald-800 dark:text-emerald-200' : 'bg-gray-100 text-gray-500 dark:bg-gray-700 dark:text-gray-400'}`}>
+  <button
+    type="button"
+    onClick={onClick}
+    aria-pressed={selected}
+    className={`w-full p-4 rounded-lg border-2 transition-all duration-200 flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 h-full focus-visible:ring-2 focus-visible:ring-emerald-500 outline-none hover:scale-[1.01] active:scale-[0.98] ${selected ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-900/20 dark:border-emerald-400' : 'border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-800 hover:border-emerald-200 dark:hover:border-emerald-700'}`}
+  >
+    <span className={`p-3 rounded-full shrink-0 ${selected ? 'bg-emerald-100 text-emerald-600 dark:bg-emerald-800 dark:text-emerald-200' : 'bg-gray-100 text-gray-500 dark:bg-gray-700 dark:text-gray-400'}`}>
       <Icon size={20} />
-    </div>
-    <div className="flex-1 text-left">
-      <h4 className={`font-bold text-sm leading-tight mb-0.5 ${selected ? 'text-emerald-900 dark:text-emerald-100' : 'text-gray-700 dark:text-gray-300'}`}>{title}</h4>
-      {desc && <p className="text-xs text-gray-500 dark:text-gray-400 leading-snug">{desc}</p>}
-    </div>
+    </span>
+    <span className="flex-1 text-left block">
+      <span className={`block font-bold text-sm leading-tight mb-0.5 ${selected ? 'text-emerald-900 dark:text-emerald-100' : 'text-gray-700 dark:text-gray-300'}`}>{title}</span>
+      {desc && <span className="block text-xs text-gray-500 dark:text-gray-400 leading-snug">{desc}</span>}
+    </span>
     {selected && <CheckCircle2 size={20} className="text-emerald-500 fill-emerald-100 dark:fill-emerald-900 hidden sm:block" />}
-  </div>
+  </button>
 );
 
 const PricingView = ({ onBack, userEmail }) => {
