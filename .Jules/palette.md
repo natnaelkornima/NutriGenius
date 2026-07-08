@@ -1,0 +1,3 @@
+## 2025-07-08 - Refactoring Complex Interactive Containers
+**Learning:** In this design system, many interactive cards are implemented as `div` elements containing block-level children (`h4`, `p`). When refactoring these to semantic `button` elements for accessibility, they must be converted to use `span` elements with `block` or `inline-block` utility classes to remain valid HTML phrasing content while preserving the intended layout.
+**Action:** When converting a clickable container to a `<button type="button">`, always audit its children and convert any `div`, `h1-h6`, or `p` tags to `span` with appropriate Tailwind display classes.
